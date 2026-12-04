@@ -151,7 +151,13 @@ main{margin-left:calc(var(--side) + env(safe-area-inset-left,0px));padding:0 env
 .p .cap i{font-style:normal;color:var(--ink-3);font-size:13px}
 .p.slim .cap i{display:none}
 .p .cap u{margin-left:auto;text-decoration:none;font-size:13px;color:var(--ink);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
-.p:hover .cap u,.p:focus-visible .cap u{opacity:1;transform:none}
+.p:focus-visible .cap u{opacity:1;transform:none}
+/* over a piece the cursor becomes the invitation to open it */
+.go{position:fixed;z-index:30;left:0;top:0;pointer-events:none;will-change:transform}
+.go span{display:flex;align-items:center;gap:9px;padding:15px 22px;border-radius:999px;background:var(--berry);color:#FBF1EE;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;box-shadow:0 0 0 3px #FFFEFD,0 14px 34px -10px rgba(23,18,17,.55);transform:translate(-50%,-50%) scale(.3);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1),opacity .18s}
+.go.on span{transform:translate(-50%,-50%);opacity:1}
+.go svg{width:13px;height:13px}
+@media (hover:hover) and (pointer:fine){.go-ok .md{cursor:none}}
 .p.slim .cap u{display:none}
 /* a project: the design scrolls on the left, the explanation stays on the right and follows it */
 .pv{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;color:var(--ink)}
@@ -724,6 +730,27 @@ function initArchive(){
   const up=()=>{drag=false;cv.classList.remove('drag')};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 }
+
+/* ---------- "View project" pill that follows the mouse over the wall ---------- */
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const go=document.createElement('div');go.className='go';go.setAttribute('aria-hidden','true');
+  go.innerHTML='<span><b style="font-weight:inherit"></b><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11 11 2M4 2h7v7"/></svg></span>';
+  document.body.appendChild(go);grid.classList.add('go-ok');
+  const word=go.querySelector('b');let x=0,y=0,cx=0,cy=0,on=false,raf=0;
+  const step=()=>{
+    const k=reduce?1:.28;cx+=(x-cx)*k;cy+=(y-cy)*k;
+    go.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;
+    raf=on||Math.abs(x-cx)+Math.abs(y-cy)>.3?requestAnimationFrame(step):0;
+  };
+  const show=v=>{if(v===on)return;on=v;go.classList.toggle('on',v);if(v){word.textContent=lang==='pt'?'Ver projeto':'View project';cx=x;cy=y;if(!raf)raf=requestAnimationFrame(step)}};
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;show(e.pointerType==='mouse'&&!!(e.target.closest&&e.target.closest('#grid .md')))},{passive:true});
+  /* scrolling moves the pieces under a still mouse */
+  grid.addEventListener('pointerover',e=>{x=e.clientX;y=e.clientY;show(e.pointerType==='mouse'&&!!e.target.closest('.md'))});
+  grid.addEventListener('pointerleave',()=>show(false));
+  grid.addEventListener('click',()=>show(false));
+  document.documentElement.addEventListener('pointerleave',()=>show(false));
+})();
 
 /* ---------- language: English is the default, Portuguese comes from data-pt ---------- */
 const tr=[...document.querySelectorAll('[data-pt]')].map(el=>({el,en:el.innerHTML,pt:el.dataset.pt}));
