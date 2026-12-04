@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ana Ribeiro Portfolio</title>
+<meta name="description" content="Ana Ribeiro, UI/UX and web designer. Websites, product interfaces and design systems.">
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('beforeunload',function(){window.scrollTo(0,0)});if(location.hash){history.replaceState(null,'',location.pathname+location.search)}window.scrollTo(0,0);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<style>
+/* Layout: a fixed profile card on the left (who / what / contact), one content panel on the right switched by a glass tab bar (Work · Archive · About), so the home is a single view, not a stack of sections. Single light theme by choice. */
+:root{
+  color-scheme:light;
+  --bg:#ECE8E4;        /* page: warm stone */
+  --card:#FAF8F6;      /* panels */
+  --soft:#F1EEEA;      /* chips, image wells */
+  --foam:#F4D6DC;      /* Pink Foam */
+  --milk:#DB8291;      /* Strawberry Milk */
+  --berry:#720002;     /* Berry Jam: accent only */
+  --ink:#171211;
+  --ink-2:#6C6360;
+  --ink-3:#A29894;
+  --line:rgba(23,18,17,.08);
+  --f-wide:"Mona Sans","Arial Black",system-ui,sans-serif;
+  --f-body:"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-serif:"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --side:312px;
+  --pad:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F5F2EF;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+::selection{background:var(--berry);color:var(--foam)}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px;border-radius:8px}
+.mono{font-family:var(--f-body);font-size:13px;letter-spacing:0;color:var(--ink-3)}
+
+/* ---------- profile card ---------- */
+.side{position:fixed;top:0;bottom:0;left:0;width:calc(var(--side) + env(safe-area-inset-left,0px));background:#FFFEFD;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:28px 26px 22px max(26px,env(safe-area-inset-left,0px));z-index:20;overflow:auto}
+.side .who{margin-top:30px;font-weight:600;font-size:25px;line-height:1.1;letter-spacing:-.03em}
+.side .who i{color:var(--ink-2)}
+.facts{margin:26px 0 0;display:grid;grid-template-columns:64px 1fr;gap:0;border-top:1px solid var(--line)}
+.facts dt,.facts dd{padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--ink-3)}
+.facts dd{margin:0;font-size:13.5px;line-height:1.4}
+.side .acts{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:500;text-decoration:none;cursor:pointer;background:var(--ink);color:#F6F1EE;transition:background .25s}
+.btn:hover{background:var(--berry)}
+.btn.soft{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.soft:hover{background:var(--soft)}
+.side .bottom{margin-top:auto;padding-top:24px}
+.side .else{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s}
+a.chip:hover{background:var(--ink);color:#F6F1EE}
+
+.side .chip{border:0;background:transparent;cursor:pointer;color:var(--ink);font-family:inherit}
+.side button.chip:hover{background:var(--ink);color:#F6F1EE}
+.chip .i-ok,.chip.ok .i-copy{display:none}.chip.ok .i-ok{display:block}
+.lang{display:inline-flex;align-self:flex-start;gap:2px;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.lang button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;line-height:1.4;color:var(--ink-2);cursor:pointer;transition:background .25s,color .25s}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#F6F1EE}
+.lang-m{display:none}
+/* the panel is docked at the top of the page, leaves on scroll, and the button brings it back over the work (body.wide = work uses the full width, body.hide = panel off screen) */
+.side-btn{position:fixed;z-index:21;top:24px;left:calc(var(--side) + env(safe-area-inset-left,0px) - 60px);width:38px;height:38px;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--ink-2);cursor:pointer;transition:left .55s cubic-bezier(.2,.7,.2,1),background .25s,color .25s,box-shadow .25s}
+.side-btn:hover{color:var(--ink);background:var(--soft)}
+@media (min-width:901px){
+  .side{transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s,box-shadow .4s}
+  main{transition:margin-left .55s cubic-bezier(.2,.7,.2,1)}
+  body.wide main{margin-left:env(safe-area-inset-left,0px)}
+  body.wide .side{box-shadow:0 0 70px -10px rgba(40,20,15,.28)}
+  body.hide .side{transform:translateX(-100%);visibility:hidden;box-shadow:none;transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .55s}
+  body.hide .side-btn{left:calc(20px + env(safe-area-inset-left,0px));background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 6px 20px -10px rgba(23,18,17,.25)}
+  .sky .meta{transition:padding .55s cubic-bezier(.2,.7,.2,1)}
+  body.hide .sky .meta{padding-left:34px}
+  .work,.about{transition:padding .55s cubic-bezier(.2,.7,.2,1)}
+  .xp{grid-auto-rows:1fr}.kit span+span{grid-column:2/-1}
+  body.wide .work,body.wide .about{padding-left:78px;padding-right:78px}
+}
+
+/* ---------- main panel ---------- */
+main{margin-left:calc(var(--side) + env(safe-area-inset-left,0px));padding:0 env(safe-area-inset-right,0px) 0 0;min-height:100svh}
+.panel{background:#F5F2EF;min-height:100svh;position:relative;overflow:clip}
+.tabs{position:sticky;top:0;z-index:15;display:flex;justify-content:center;height:0}
+.tabs .bar{margin-top:22px;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 6px 20px -10px rgba(23,18,17,.25);height:max-content}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:7px 15px;font-size:13px;color:var(--ink-2);cursor:pointer;transition:background .25s,color .25s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#F6F1EE}
+.view{display:none}
+.view.on{display:block;animation:fade .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* sky header */
+.sky{position:relative;margin:10px;height:clamp(280px,37svh,360px);border-radius:12px;overflow:hidden;isolation:isolate;background:radial-gradient(95% 85% at 72% 122%,rgba(240,178,190,0.640) 0%,rgba(240,178,190,0.608) 14%,rgba(240,178,190,0.525) 28%,rgba(240,178,190,0.397) 42%,rgba(240,178,190,0.256) 56%,rgba(240,178,190,0.128) 70%,rgba(240,178,190,0.038) 84%,rgba(240,178,190,0.000) 100%),radial-gradient(90% 80% at 8% 118%,rgba(226,145,160,0.560) 0%,rgba(226,145,160,0.532) 14%,rgba(226,145,160,0.459) 28%,rgba(226,145,160,0.347) 42%,rgba(226,145,160,0.224) 56%,rgba(226,145,160,0.112) 70%,rgba(226,145,160,0.034) 84%,rgba(226,145,160,0.000) 100%),linear-gradient(180deg,#1E0304 0%,#2E0203 12%,#440102 25%,#5A0102 38%,#700406 51%,#841318 63%,#982B35 75%,#AC4654 87%,#BC5C6C 100%)}
+.cloud{position:absolute;z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(226,74,92,0.342) 0%,rgba(226,74,92,0.325) 14%,rgba(226,74,92,0.280) 28%,rgba(226,74,92,0.212) 42%,rgba(226,74,92,0.137) 56%,rgba(226,74,92,0.068) 70%,rgba(226,74,92,0.021) 84%,rgba(226,74,92,0.000) 100%);mix-blend-mode:screen;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.sky::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sky .meta{position:absolute;z-index:3;left:clamp(22px,3.4vw,44px);right:clamp(22px,3.4vw,44px);top:28px;display:flex;justify-content:space-between;color:rgba(246,226,228,.55);font-size:13px}
+.sky .name{position:absolute;left:clamp(22px,4vw,56px);right:clamp(22px,4vw,56px);bottom:clamp(20px,2.4vw,32px);margin:0;font-family:var(--f-wide);font-stretch:125%;font-weight:800;font-size:clamp(46px,min(9vw,15.2svh),150px);line-height:.84;letter-spacing:-.015em;color:#FBEFEF;text-transform:uppercase;z-index:3}
+.name .l{display:flex;align-items:center;gap:.12em}
+.name .l2{justify-content:flex-end}
+/* wide screens: the whole name on one line, as wide as the banner */
+@media (min-width:901px){.sky{container-type:inline-size}.sky .name{--px:clamp(22px,4vw,56px);display:flex;gap:.24em;white-space:nowrap;font-size:min((100cqi - 2*var(--px))/7.23,300px)}}
+.name .w{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+
+.paper{position:relative;width:212px;max-width:100%;margin-top:clamp(18px,3svh,34px);background:linear-gradient(175deg,#F8DFE4,#F2CFD7);border-radius:4px;padding:16px 16px 14px;box-shadow:0 1px 1px rgba(90,20,30,.1),0 16px 26px -14px rgba(90,20,30,.38);transform:rotate(2.5deg);font-size:13.5px;line-height:1.45;color:#5A2A31}
+.paper::before{content:"";position:absolute;top:-7px;right:20px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E05A6C,var(--berry));box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.paper .mono{display:block;margin-bottom:6px;color:#8A4450}
+.paper b{color:#3A0A10;font-weight:600}
+
+/* projects */
+.work{padding:clamp(24px,2.4vw,34px) clamp(22px,3.4vw,44px) clamp(40px,5vw,64px)}
+/* the main section: big title in the hero's wide caps, a count, a short line, filters */
+.wk-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:28px;align-items:end;margin-bottom:18px}
+.wk-title{margin:0;font-family:var(--f-wide);font-stretch:125%;font-weight:800;font-size:clamp(34px,4vw,68px);line-height:.9;letter-spacing:-.02em;word-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.wk-sub{margin:0;font-family:var(--f-serif);font-size:17px;line-height:1.35;letter-spacing:-.015em;color:var(--ink)}
+.wk-sub i,.about .bio em{font-style:normal}
+.wk-sub i{color:var(--ink-2)}
+.wk-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);margin-bottom:14px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:13px;color:var(--ink-2);background:transparent;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s}
+.filters button span{font-size:11px;color:var(--ink-3)}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#F6F1EE;box-shadow:none}
+.filters button[aria-pressed="true"] span{color:rgba(246,241,238,.6)}
+.grid.swap{animation:gridIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes gridIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* the work wall: every piece is whole (its box has the piece's own ratio, --r), rows share one height, everything moves */
+.grid{display:flex;flex-direction:column;gap:26px}
+.row{display:flex;gap:12px}
+.p{flex:calc(var(--r)*10) 1 0;min-width:0;border:0;padding:0;background:none;text-align:left;cursor:pointer;display:block;color:inherit}
+/* feed beside two stacked sites: the 42px makes up for the extra caption and gap, so both sides end together */
+.duo>.p{flex:1 0 42px}.duo .col{flex:1 0 0;min-width:0;display:flex;flex-direction:column;gap:26px}.duo .col .p{flex:none}
+.md{position:relative;display:block;aspect-ratio:var(--r);border-radius:3px;overflow:hidden;background:#E4DEDA;container-type:inline-size}
+.md video,.md img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.md video{opacity:0;transition:opacity .9s ease}.md.run video{opacity:1}
+.md .seq img{opacity:0;transition:opacity .8s ease}.md .seq img.on{opacity:1}
+.md .swipe{width:200%;will-change:transform}
+@keyframes swipe{0%,14%{transform:none}32%,78%{transform:translateX(-50%)}96%,100%{transform:none}}
+.run .swipe{animation:swipe 10s cubic-bezier(.5,0,.3,1) infinite}
+.md .four{width:400%}.run .four{animation:four 16s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes four{0%,17%{transform:none}25%,42%{transform:translateX(-25%)}50%,67%{transform:translateX(-50%)}75%,92%{transform:translateX(-75%)}100%{transform:none}}
+.p .cap{display:flex;align-items:baseline;gap:8px;padding:9px 1px 0;height:26px;font-size:13.5px;line-height:17px;white-space:nowrap;overflow:hidden}
+.p .cap b{font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.p .cap i{font-style:normal;color:var(--ink-3);font-size:13px}
+.p.slim .cap i{display:none}
+.p .cap u{margin-left:auto;text-decoration:none;font-size:13px;color:var(--ink);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.p:hover .cap u,.p:focus-visible .cap u{opacity:1;transform:none}
+.p.slim .cap u{display:none}
+/* a project: the design scrolls on the left, the explanation stays on the right and follows it */
+.pv{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;color:var(--ink)}
+.pv::backdrop{background:rgba(23,14,13,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pv[open]{animation:pvIn .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes pvIn{from{clip-path:inset(7% 7% 7% 7%);opacity:0}to{clip-path:inset(0);opacity:1}}
+.pv-s{--h:calc(100dvh - 40px);position:absolute;inset:20px;background:#FFFEFD;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);align-items:start}
+.pv-s::-webkit-scrollbar{display:none}
+.pv-m{display:grid;gap:10px}
+.pv-m section{display:grid;gap:10px}
+/* few pieces: shown whole, with room around them */
+@media (min-width:900px){.pv-m:has(>section:first-child:nth-last-child(-n+2) img){align-self:center;padding:40px;gap:20px}.pv-m:has(>section:first-child:nth-last-child(-n+2) img) .pv-r{gap:20px}}
+.pv-r{display:flex;gap:10px}
+.pv-r>*{flex:calc(var(--r)*10) 1 0;min-width:0;width:0;aspect-ratio:var(--r);object-fit:cover;object-position:top;display:block;background:#E4DEDA}
+.pv-a{position:sticky;top:0;height:var(--h);display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(24px,2.6vw,44px)}
+.pv-k{display:block;color:var(--ink-3);font-size:13.5px;line-height:40px;padding-right:90px}
+.pv-a h3{margin:clamp(34px,4.4vh,60px) 0 0;font-family:var(--f-wide);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(26px,2.7vw,48px);line-height:1.06;letter-spacing:0;word-spacing:.06em;text-wrap:balance}
+.pv-p{margin-top:24px}
+.pv-t{display:grid;margin-top:clamp(28px,3.4vw,56px)}
+.pv-t>div{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.pv-t>.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .18s,transform .6s cubic-bezier(.2,.7,.2,1) .18s,visibility 0s}
+.pv h4{margin:0;font-weight:500;font-size:clamp(21px,1.75vw,30px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.pv p{margin:16px 0 0;max-width:38ch;color:var(--ink-2);font-size:clamp(16px,1.2vw,19px);line-height:1.5}
+.pv-m .pv-c{display:none}
+.pv dl{margin:0;display:grid;grid-template-columns:72px 1fr;gap:6px 12px;font-size:14px;line-height:1.4}
+.pv dt{color:var(--ink-3)}.pv dd{margin:0}
+/* a website: the real page in a sticky frame, as tall as the window */
+.pv-s.site{grid-template-columns:minmax(0,2.35fr) minmax(0,1fr)}
+.pv-w{position:relative}.pv-f{position:sticky;top:0;height:var(--h);overflow:hidden;background:#E4DEDA}
+.pv-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:blur(14px);transform:scale(1.05)}
+.pv-f iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff;opacity:0;transition:opacity .5s}.pv-f iframe.on{opacity:1}
+/* shown over the blurred cover until the real page is ready */
+.pv-l{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#FFFEFD;color:var(--ink);border-radius:999px;padding:9px 16px;font-size:13.5px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;transition:opacity .4s}
+.pv-f iframe.on~.pv-l{opacity:0}
+.pv-x{position:absolute;z-index:2;top:calc(20px + clamp(24px,2.6vw,44px));right:calc(20px + clamp(24px,2.6vw,44px));height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font-size:13.5px;cursor:pointer;transition:background .2s,color .2s}
+.pv-x:hover{background:var(--ink);color:#F6F1EE}
+@media (max-width:900px){
+  .pv-s{inset:0;--h:auto;display:flex;flex-direction:column;align-items:stretch}
+  .pv-a{display:contents}
+  .pv-h{order:0;padding:16px 16px 22px}.pv-e{order:2;padding:34px 16px 40px}.pv-m{order:1;gap:34px}
+  .pv-t{display:none}.pv-m .pv-c{display:block;padding:8px 16px 0}
+  .pv-m section,.pv-r{gap:6px}
+  .pv-x{position:fixed;top:16px;right:16px}
+}
+
+/* archive canvas */
+.canvas{position:relative;height:100svh;overflow:hidden;cursor:grab;touch-action:none;background:radial-gradient(circle,rgba(23,18,17,.12) 1px,transparent 1.2px) 0 0/22px 22px}
+.canvas.drag{cursor:grabbing}
+.canvas .t{position:absolute;left:0;top:0;border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 18px 30px -22px rgba(80,20,25,.5);will-change:transform;user-select:none;-webkit-user-select:none}
+.canvas .t img{width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.canvas::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
+.canvas::after{bottom:0;height:min(260px,34%);background:linear-gradient(rgba(255,255,255,0),#fff 92%)}
+.canvas .hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;padding:7px 14px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink-2);pointer-events:none}
+
+/* about: one statement across the page, then the places in the wide caps of the home */
+.about{padding:118px clamp(22px,3.4vw,44px) 72px}
+.about h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.about .bio{margin:0;font-family:var(--f-serif);font-weight:500;font-size:clamp(25px,3vw,52px);line-height:1.16;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.about .bio em{color:var(--ink-2)}
+.xp{margin-top:clamp(56px,7vw,112px);display:grid;gap:clamp(26px,2.7vw,42px)}
+.xp .r{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) 112px;gap:4px 28px;align-items:start}
+.xp .co{font-family:var(--f-wide);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(24px,3vw,52px);line-height:.95;letter-spacing:-.02em;word-spacing:.04em}
+.xp .old .co{color:var(--ink-3)}
+.xp .rl{display:block;font-weight:500;line-height:1.35}
+.xp .d{display:block;margin-top:3px;color:var(--ink-2);font-size:14px;line-height:1.45}
+.xp .mono{color:var(--ink-2);text-align:right;line-height:1.55;white-space:nowrap}
+.kit{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) 112px;gap:8px 28px;margin:clamp(48px,5vw,80px) 0 0;color:var(--ink-2);font-size:14px}
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  :root{--pad:10px}
+  body{display:flex;flex-direction:column}
+  .side{order:2;position:relative;top:auto;bottom:auto;left:auto;width:auto;margin:0;border-right:0;border-top:1px solid var(--line);padding:28px 20px 24px}
+  .side .bottom{margin-top:18px;padding-top:0}
+  main{margin-left:0;padding:0}
+  .tabs{top:8px;gap:6px}
+  .side-btn{display:none}
+  .tabs .lang-m{display:block;padding:0;color:var(--ink);margin-top:22px;height:41px;width:44px;border:0;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 6px 20px -10px rgba(23,18,17,.25);font-size:13px;font-weight:500;cursor:pointer}
+  main,.panel{min-height:0}
+  .canvas{height:78svh}
+  .sky{height:250px;margin:8px}.sky .meta{display:none}
+  .grid{gap:22px}.row{gap:10px}
+  .wk-top{grid-template-columns:1fr;gap:16px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+  .filters button{flex:none}
+  .wk-bar>.mono{display:none}
+  .about{padding-top:96px}
+  .xp .r,.kit{grid-template-columns:1fr;gap:8px}.xp .mono{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.side .who i{font-style:normal}
+@media (max-height:740px) and (min-width:901px){.side .bottom{padding-top:14px}.paper{padding:11px 14px 10px;font-size:12.5px}}
+@media (min-width:901px){.side .acts{margin-bottom:22px}.side .paper{margin-top:auto;flex:none}.side .bottom{margin-top:0}}
+</style>
+</head>
+<body>
+
+<button type="button" class="side-btn" id="sideBtn" aria-controls="side" aria-expanded="true" aria-label="Toggle profile panel"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="3"/><path d="M7 3v12"/></svg></button>
+
+<aside class="side" id="side" aria-label="Profile">
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-lang="pt" aria-pressed="false" aria-label="Português">PT</button></div>
+  <div class="who">Ana <i>Ribeiro</i></div>
+  <dl class="facts">
+    <dt data-pt="Função">Role</dt><dd data-pt="Designer UI/UX e web">UI/UX &amp; Web Designer</dd>
+    <dt data-pt="Local">Based</dt><dd data-pt="Paraná, Brasil">Paraná, Brazil</dd>
+    <dt data-pt="Foco">Focus</dt><dd data-pt="Sites, UI de produto, design systems, identidade visual">Websites, product UI, design systems, brand identity</dd>
+  </dl>
+  <div class="acts">
+    <a class="btn" href="mailto:anaclaraaribeiro@gmail.com"><span data-pt="Enviar mensagem">Send a message</span> <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="paper"><span class="mono" data-pt="No momento">Currently</span><span data-pt="Criando para clientes internacionais na <b>Growmodo</b> e à frente da <b>Löwna studio</b>.">Designing for international clients at <b>Growmodo</b> and running <b>Löwna studio</b>.</span></div>
+  <div class="bottom">
+    <span class="mono" data-pt="Contato">Contact</span>
+    <div class="else">
+      <a class="chip" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <button type="button" class="chip" id="copy" data-mail="anaclaraaribeiro@gmail.com" aria-label="Copy e-mail address"><span>anaclaraaribeiro@gmail.com</span><svg class="i-copy" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="7.5" height="7.5" rx="2"/><path d="M9.5 4.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v3.500a2 2 0 0 0 2 2h.5"/></svg><svg class="i-ok" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 7.500l3 3 6-7"/></svg></button>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <div class="panel">
+    <nav class="tabs" aria-label="Sections">
+      <div class="bar" role="tablist">
+        <button role="tab" aria-selected="true" aria-controls="v-work" id="t-work" data-pt="Projetos">Work</button>
+        <button role="tab" aria-selected="false" aria-controls="v-archive" id="t-archive" data-pt="Arquivo">Archive</button>
+        <button role="tab" aria-selected="false" aria-controls="v-about" id="t-about" data-pt="Sobre">About</button>
+      </div>
+      <button type="button" class="lang-m" id="langM" aria-label="Mudar para português">PT</button>
+    </nav>
+
+    <!-- WORK -->
+    <section class="view on" id="v-work" role="tabpanel" aria-labelledby="t-work">
+      <div class="sky" id="sky"><div class="meta" aria-hidden="true"><span data-pt="Portfólio 2026">Portfolio 2026</span><span data-pt="UI/UX e web design">UI/UX &amp; Web Design</span></div>
+        <h1 class="name" aria-label="Ana Ribeiro">
+          <span class="l" aria-hidden="true"><span class="w">Ana</span></span>
+          <span class="l l2" aria-hidden="true"><span class="w" style="animation-delay:.22s">Ribeiro</span></span>
+        </h1>
+      </div>
+      <div class="work">
+        <div class="wk-top">
+          <h2 class="wk-title"><span data-pt="Projetos">Selected work</span></h2>
+          <p class="wk-sub" data-pt="Crio sites e interfaces para marcas que querem passar solidez <i>e ser fáceis de escolher.</i>">I design websites and product interfaces for brands that want to look established <i>and be easy to choose.</i></p>
+        </div>
+        <div class="wk-bar">
+          <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE -->
+    <section class="view" id="v-archive" role="tabpanel" aria-labelledby="t-archive">
+      <div class="canvas" id="canvas" aria-label="Archive of screens, drag to explore"><span class="hint mono" data-pt="Arraste para explorar">Drag to explore</span></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="view" id="v-about" role="tabpanel" aria-labelledby="t-about">
+      <div class="about">
+        <h2 data-pt="Sobre">About</h2>
+        <p class="bio" data-pt="Trabalho com UI/UX design. Primeiro entendo o que a pessoa precisa encontrar, depois desenho sites e interfaces <em>fáceis de usar</em>.">I’m a UI/UX designer. I work out what people need to find first, then design websites and interfaces that are <em>easy to use</em>.</p>
+        <div class="xp">
+          <div class="r"><span class="co">Growmodo</span><div><span class="rl" data-pt="Designer UI/UX Pleno">Mid-Level UI/UX Designer</span><span class="d" data-pt="Sites e interfaces para clientes internacionais, do sistema no Figma à entrega para desenvolvimento. Remoto.">Websites and interfaces for international clients, from Figma systems to dev handoff. Remote.</span></div><span class="mono" data-pt="2025 — Hoje">2025 — Now</span></div>
+          <div class="r"><span class="co">Löwna studio</span><div><span class="rl" data-pt="Fundação e design">Founder &amp; Designer</span><span class="d" data-pt="Marca, web design e front-end para negócios em crescimento.">Brand, web design and front-end for growing businesses.</span></div><span class="mono" data-pt="2026 — Hoje">2026 — Now</span></div>
+          <div class="r old"><span class="co">Pixel Breeders</span><div><span class="rl" data-pt="Estágio em UI/UX Design">UI/UX Design Intern</span><span class="d" data-pt="Interfaces para apps web e mobile, dos wireframes aos componentes reutilizáveis.">Interfaces for web and mobile apps, from wireframes to reusable components.</span></div><span class="mono">2024 — 2025</span></div>
+          <div class="r old"><span class="co">Editora Unicentro</span><div><span class="rl" data-pt="Estágio editorial">Publishing Intern</span><span class="d" data-pt="Diagramação de livros impressos, artes para capas e e-books interativos.">Layouts for printed books, cover graphics and interactive e-books.</span></div><span class="mono">2022</span></div>
+        </div>
+        <div class="kit"><span data-pt="Figma, design systems, prototipagem, desenvolvimento web, identidade visual">Figma, design systems, prototyping, web development, brand identity</span><span data-pt="Português nativo, inglês fluente, espanhol iniciante">Native Portuguese, fluent English, beginner Spanish</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="pv" id="pv" aria-labelledby="pvT"><div class="pv-s" tabindex="-1"></div><button type="button" class="pv-x">Close</button></dialog>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- work ---------- */
+const M='assets/work/motion/';
+/* d = discipline, r = the piece's own ratio, t = v video · s page sequence · w two-slide swipe · m wide carousel · c camera over a board */
+const P={
+  bramblefoot:{n:'Bramblefoot Festival',d:'web',r:1.6},waveform:{n:'Waveform',d:'web',r:1.6},stopbath:{n:'Stopbath',d:'web',r:1.6},sunday:{n:'Sunday Dinner',d:'web',r:1.6},mazon:{n:'Mazon Odontologia',d:'web',r:1.6},bruna:{n:'Dra. Bruna Aragão',d:'web',r:1.6},
+  gfarq:{n:'GF Arquitetura',d:'web',r:1.6},felipe:{n:'Dr. Felipe Stella',d:'web',r:1.6},
+  m042:{n:'042 Marcenaria',d:'web',r:1.6},cloe:{n:'CLOE Odontologia',d:'web',r:1.6},chami:{n:'M. Eduarda Chami',d:'web',r:1.6},
+  lownasite:{n:'Löwna studio',d:'web',r:1.6},gabriel:{n:'Gabriel Filemon',d:'web',r:1.6},
+  raiane:{n:'Dra. Raiane Furquim',d:'web',r:.462},gabriele:{n:'Gabriele Protcz',d:'web',r:.462},
+  guide:{n:'Löwna studio',d:'brand',r:1.416,t:'s',k:9},'gf-identity':{n:'Gabriel Filemon',d:'brand',r:1.778},
+  'lowna-texture':{n:'Löwna studio',d:'brand',r:.8},
+  'lowna-feed':{n:'Löwna studio',d:'social',r:.8},
+  'strip-cloe':{n:'CLOE Odontologia',d:'social',r:.8,t:'q',f:'strip-cloe.jpg'},'strip-abica':{n:'Abicalaffe Arquitetura',d:'social',r:.8,t:'w',f:'strip-abica.jpg'}
+};
+/* the composed wall for "All": one array per row, a nested array is a stacked column */
+const WALL=[['gf-identity','chami'],['lowna-feed',['bruna','felipe']],['gfarq','raiane'],['lownasite','mazon'],['bramblefoot','strip-cloe'],['strip-abica','waveform'],['gabriel','sunday'],['lowna-texture','m042'],['cloe','stopbath'],['guide','gabriele']];
+const DN={brand:['Branding','Branding'],web:['Website','Site'],social:['Social media','Social media']};
+const groups=[['all','All','Todos'],['brand','Branding','Branding'],['web','Websites','Sites'],['social','Social media','Social media']];
+const IDS=WALL.flat(2);
+let lang='en',group='all';
+const small=matchMedia('(max-width:900px)');
+const inGroup=(k,g)=>g==='all'||P[k].d===g;
+const ratio=k=>small.matches&&P[k].t==='m'?1.5:P[k].r;
+/* rows for a filter or a phone: fill each row up to a target width, keep upright pieces together */
+function pack(ids,target){
+  const rows=[];let cur=[],sum=0;
+  const put=k=>{cur.push(k);sum+=ratio(k);if(sum>=target){rows.push(cur);cur=[];sum=0}};
+  ids.forEach(k=>{if(ratio(k)>=target||(small.matches&&k==='lowna-feed'))rows.push([k]);else put(k)});
+  if(cur.length){if(!small.matches&&rows.length&&sum<target/2)rows[rows.length-1].push(...cur);else rows.push(cur)}
+  return rows;
+}
+const media=p=>{
+  const f=M+(p.f||'');
+  if(p.t==='s')return '<span class="seq">'+Array.from({length:p.k},(_,i)=>`<img src="${M}guide-${i+1}.jpg" alt="" loading="lazy"${i?'':' class="on"'}>`).join('')+'</span>';
+  if(p.t)return `<img class="${{w:'swipe',q:'swipe four',m:'pan',c:'cam'}[p.t]}" src="${f}" alt="" loading="lazy">`;
+  return `<img src="${M+p.id}.jpg" alt="" loading="lazy"><video muted playsinline preload="none" data-src="${M+p.id}.mp4"></video>`;
+};
+Object.keys(P).forEach(k=>P[k].id=k);
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');
+/* everything on screen moves, slowly; neighbours start at different points so they never scroll in step */
+const PACE={'gf-identity':.8,'lowna-texture':.7},LEAD=[1.7,.2,1];
+function rest(m){
+  if(!m.on)return;m.on=false;clearTimeout(m.t);clearInterval(m.i);m.classList.remove('run');
+  const v=m.querySelector('video');if(v)v.pause();
+}
+function play(m,n=0){
+  if(reduce||m.on)return;m.on=true;
+  const v=m.querySelector('video'),q=m.querySelector('.seq'),k=m.parentNode.dataset.k;
+  if(v){
+    if(!v.src){v.src=v.dataset.src;if(P[k].d==='web')v.currentTime=LEAD[n%3]}
+    v.playbackRate=PACE[k]||1;
+    /* at the end it fades back to its still and starts over */
+    v.onended=()=>{m.classList.remove('run');m.t=setTimeout(()=>{v.currentTime=P[k].d==='web'?1:0;v.play().then(()=>m.on&&m.classList.add('run')).catch(()=>{})},900)};
+    v.play().then(()=>m.on&&m.classList.add('run')).catch(()=>{});
+  }else{
+    m.classList.add('run');
+    if(q)m.i=setInterval(()=>{const a=q.querySelector('.on');a.classList.remove('on');(a.nextElementSibling||q.firstElementChild).classList.add('on')},2200);
+  }
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play(e.target,[...grid.querySelectorAll('.md')].indexOf(e.target)):rest(e.target)),{threshold:.12});
+const title=p=>lang==='pt'&&p.pt||p.n,kind=p=>DN[p.d][lang==='pt'?1:0];
+function render(g){
+  group=g;
+  const ids=IDS.filter(k=>inGroup(k,g));
+  const target=small.matches?1.02:2.3,rows=small.matches||g!=='all'?pack(ids,target):WALL;
+  io.disconnect();grid.querySelectorAll('.md').forEach(rest);
+  const piece=k=>{const p=P[k];return `
+  <button type="button" class="p${ratio(k)<.7?' slim':''}" data-k="${k}" style="--r:${ratio(k)}" aria-label="${title(p)}, ${kind(p)}"><span class="md">${media(p)}</span><span class="cap"><b>${title(p)}</b><i>${kind(p)}</i><u>${lang==='pt'?'Ver projeto':'View project'}</u></span></button>`};
+  grid.innerHTML=rows.map(r=>{
+    if(r.some(Array.isArray))return `<div class="row duo">${r.map(k=>Array.isArray(k)?`<div class="col">${k.map(piece).join('')}</div>`:piece(k)).join('')}</div>`;
+    const sum=r.reduce((a,k)=>a+ratio(k),0);
+    return `<div class="row"${sum<target*.7?` style="width:${Math.round(sum/target*100)}%"`:''}>${r.map(piece).join('')}</div>`}).join('');
+  grid.querySelectorAll('.md').forEach(m=>io.observe(m));
+  grid.classList.remove('swap');void grid.offsetWidth;grid.classList.add('swap');
+}
+const drawFilters=()=>filters.innerHTML=groups.map(([g,en,pt])=>`<button type="button" data-g="${g}" aria-pressed="${g===group}">${lang==='pt'?pt:en}</button>`).join('');
+drawFilters();
+filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.g)});
+small.addEventListener('change',()=>render(group));
+render('all');
+
+/* ---------- a project ----------
+   one entry per piece on the wall, nothing shared between them. f = field · c = place · o = scope
+   Websites run the real page (assets/sites/<piece>/page.txt) and h lists the texts: [heading to look for in the page, title en, title pt, text en, text pt]; m = phone stills shown after it.
+   Everything else uses s = [rows of media, title en, title pt, text en, text pt]. Media: "v:name" video · "g4" brand guide page · "p:name:ratio" image · "m0" phone still. */
+const S='assets/work/p/';
+const O={site:['Web design and development','Web design e desenvolvimento'],brand:['Brand identity','Identidade visual'],social:['Social media','Social media']};
+const G='Guarapuava, PR',PH=['On the phone','No celular'];
+const PR={
+  'gf-identity':{f:['Medical law','Direito médico'],o:O.brand,s:[
+    [['v:gf-identity'],"The whole identity","A identidade completa","A lawyer for doctors has to look as careful as the people who hire him.","Quem defende médicos precisa parecer tão cuidadoso quanto eles."],
+    [['p:gf-logo:1.6','p:gf-navy:.8 p:gf-gold:.8'],"The monogram","O monograma","Initials work in small places where the full name wouldn't fit. The gold square closes them like a full stop.","As iniciais funcionam onde o nome inteiro não cabe. O quadrado dourado fecha como um ponto final."],
+    [['p:gf-build:1.6'],"One line width","Uma só espessura","Every line and the gold square share the same width, which keeps the symbol readable when it is tiny.","Os traços e o quadrado têm a mesma largura, e o símbolo continua legível bem pequeno."],
+    [['p:gf-color:1.6'],"Colours","Cores","Navy brings seriousness. Gold appears in small amounts to avoid looking showy.","O azul-marinho traz seriedade. O dourado aparece pouco para não parecer ostentação."],
+    [['p:gf-type:1.6'],"Typefaces","Fontes","Many law firms use classical serifs. Clean letters feel closer to the world of healthcare.","Muitos escritórios usam fontes clássicas com serifa. Letras limpas ficam mais perto do mundo da saúde."],
+    [['p:gf-p1:.667 p:gf-p2:.667 p:gf-p3:.667'],"Photography","Fotografia","The same kind of light holds the photos together, even when they come from different places.","O mesmo tipo de luz une as fotos, mesmo quando vêm de lugares diferentes."]]},
+  'lowna-feed':{f:['Design studio','Estúdio de design'],c:G,o:O.social,s:[
+    [['v:lowna-feed'],"Planned as a grid","Pensado como grade","People see the whole profile before any single post, so the nine covers were designed together.","A pessoa vê o perfil inteiro antes de qualquer post, então as nove capas foram criadas juntas."],
+    [['p:feed-1:.8 p:feed-2:.8','p:feed-3:.8 p:feed-4:.8'],"Objects people know","Objetos conhecidos","A business owner may not know design terms, but everyone recognises a receipt.","Quem tem um negócio pode não conhecer termos de design, mas um recibo todo mundo reconhece."],
+    [['p:feed-9:.8 p:feed-5:.8'],"The letters as image","A letra como imagem","The logo typeface makes a post recognisable before anyone reads the name.","A fonte do logotipo faz o post ser reconhecido antes de alguém ler o nome."],
+    [['p:feed-6:.8 p:feed-7:.8'],"Darker covers","Capas mais escuras","Nine blue posts would look like the same one. These give the eye a rest.","Nove posts azuis pareceriam o mesmo. Estas capas dão um descanso."]]},
+  guide:{f:['Design studio','Estúdio de design'],c:G,o:O.brand,s:[
+    [['g1'],"The brand guide","O manual da marca","With the rules written down, a new piece still looks like Löwna, whoever makes it.","Com as regras escritas, uma peça nova continua com cara de Löwna, feita por quem for."],
+    [['g2','g3'],"The wordmark","O logotipo","The word is heavy enough to work without a symbol, and the ö is the part people remember.","A palavra tem peso para funcionar sem símbolo, e o ö é a parte que fica na memória."],
+    [['g4'],"Colours","Cores","Blue leads. Red stays small so it can still call attention.","O azul conduz. O vermelho aparece pouco para continuar chamando atenção."],
+    [['g5'],"Typefaces","Fontes","Badeen Display is too strong for long texts, so Manrope does the reading.","A Badeen Display é forte demais para textos longos, então a leitura fica com a Manrope."],
+    [['g6'],"Graphic elements","Elementos gráficos","Repeating a few details makes the brand recognisable even without the logo.","Repetir poucos detalhes faz a marca ser reconhecida mesmo sem o logo."]]},
+  'lowna-texture':{f:['Design studio','Estúdio de design'],c:G,o:O.brand,s:[
+    [['v:lowna-texture'],"A gradient that moves","Um gradiente que se move","Flat blue could belong to anyone. This mix makes a simple background look like Löwna.","Um azul liso pode ser de qualquer marca. Esta mistura faz um fundo simples parecer da Löwna."]]},
+  'strip-cloe':{f:['Oral surgery','Cirurgia oral'],c:G,o:O.social,s:[
+    [['p:cloe-c1:.8 p:cloe-c2:.8'],"A question as the cover","Uma pergunta como capa","People search for what scares them before they search for a clinic.","As pessoas pesquisam o que dá medo antes de pesquisar uma clínica."],
+    [['p:cloe-c3:.8 p:cloe-c4:.8'],"Before and after the surgery","Antes e depois da cirurgia","The doubts change once someone decides, so the profile follows every stage.","As dúvidas mudam depois que a pessoa decide, então o perfil acompanha cada etapa."]]},
+  'strip-abica':{f:['Architecture and interiors','Arquitetura e interiores'],c:G,o:O.social,s:[
+    [['p:abica-c1:.8 p:abica-c2:.8'],"The material up close","O material de perto","In a feed full of whole rooms, a texture makes people stop.","Em um feed cheio de ambientes inteiros, uma textura faz a pessoa parar."]]},
+  gabriel:{f:['Medical law','Direito médico'],o:O.site,m:'m0 m1 m3',h:[
+    ['',"Clear in seconds","Claro em segundos","Doctors have little time. The first line already says the office works with healthcare.","Médicos têm pouco tempo. A primeira frase já diz que o escritório trabalha com saúde."],
+    ['Muitos processos',"Prevention before defence","Prevenção antes da defesa","Many doctors only think of a lawyer after a complaint. This part brings the subject forward.","Muitos médicos só pensam em advogado depois da denúncia. Esta parte antecipa o assunto."],
+    ['#clareza',"A breath","Um respiro","Lawsuits are a heavy subject, so the page slows down before going on.","Processo é um assunto pesado, então a página desacelera antes de continuar."],
+    ['Proteção jurídica',"Only what concerns you","Só o que interessa","Someone facing a medical board case has no reason to read about contracts.","Quem responde a um processo no CRM não tem motivo para ler sobre contratos."],
+    ['Situações que',"Starting from the problem","A partir do problema","It is easier to recognise your own situation than its legal name.","É mais fácil reconhecer a própria situação do que o nome jurídico dela."],
+    ['Técnica jurídica',"Less uncertainty","Menos incerteza","Not knowing what comes next is part of the stress of a lawsuit.","Não saber o que vem depois é parte do estresse de um processo."],
+    ['#diferenciais',"One commitment at a time","Um compromisso por vez","Five advantages side by side read like advertising. Opened one by one, they get read.","Cinco vantagens lado a lado parecem propaganda. Abertas uma a uma, elas são lidas."],
+    ['#outras-areas',"Further down on purpose","Mais abaixo de propósito","The office covers other areas too, but medical law is what sets it apart.","O escritório atende outras áreas, mas o direito médico é o que o diferencia."],
+    ['Inicie sua',"A useful first reply","Uma primeira resposta útil","The form asks for the type of case, which saves a few messages on both sides.","O formulário pergunta o tipo de caso, e isso poupa mensagens dos dois lados."]]},
+  chami:{f:['Architecture and interiors','Arquitetura e interiores'],c:'Irati, PR',o:O.site,m:'m0 m3 m6',h:[
+    ['',"Only her own work","Só o trabalho dela","People hire an architect for her eye. Stock photos would say nothing about it.","Quem contrata uma arquiteta contrata um olhar. Fotos de banco não mostrariam o dela."],
+    ['Espaços com clareza',"A colour to remember","Uma cor para lembrar","Many studios stay in beige. Moss green sets this one apart.","Muitos escritórios ficam no bege. O verde-musgo diferencia este."],
+    ['Projetos selecionados',"Work before services","Trabalho antes dos serviços","People decide by what they see, so the projects come before any explanation.","As pessoas decidem pelo que veem, então os projetos vêm antes da explicação."],
+    ['O que fazemos',"Where to start","Por onde começar","Many clients don't know if they need architecture or interiors. The list helps them decide.","Muita gente não sabe se precisa de arquitetura ou de interiores. A lista ajuda a decidir."],
+    ['#transformar',"Does it turn out the same?","Fica igual?","A common fear is that the finished place won't match the 3D. Here anyone can compare.","Um medo comum é a obra não ficar igual ao 3D. Aqui qualquer um pode comparar."],
+    ['Como trabalhamos',"The first project","O primeiro projeto","For someone who has never hired an architect, the unknown steps delay the decision.","Para quem nunca contratou arquitetura, não conhecer as etapas atrasa a decisão."],
+    ['#sobre',"Who you will talk to","Com quem você vai falar","A project means months of conversation, so it matters who is on the other side.","Um projeto são meses de conversa, então importa quem está do outro lado."],
+    ['#inusitta',"Furniture in the same place","Móveis no mesmo lugar","Hiring design and furniture together saves work, so it earned its own section.","Contratar projeto e móveis juntos dá menos trabalho, e isso merecia espaço próprio."],
+    ['#local',"Close to the site","Perto da obra","People in Irati look for someone nearby, who can visit the building.","Quem mora em Irati procura alguém por perto, que possa visitar a obra."],
+    ['#faq',"The last doubts","As últimas dúvidas","Questions about time and renovation often hold back the first message.","Perguntas sobre prazo e reforma costumam segurar a primeira mensagem."],
+    ['Vamos transformar',"Each person's own way","Do jeito de cada um","Some people call and others only write, so no contact is hidden behind a form.","Tem gente que liga e gente que só escreve, então nenhum contato fica atrás de um formulário."]]},
+  lownasite:{f:['Design studio','Estúdio de design'],c:G,o:O.site,m:'m0 m2 m5',h:[
+    ['',"The name first","Primeiro, o nome","A new studio needs to be remembered before it is explained.","Um estúdio novo precisa ser lembrado antes de ser explicado."],
+    ['Seu cliente pesquisa',"Why before what","O porquê antes do quê","Many local businesses only use Instagram. They need a reason before a price.","Muitos negócios da região só usam o Instagram. Eles precisam de um motivo antes de um preço."],
+    ['Site, landing page',"Help choosing","Ajuda para escolher","Clients rarely arrive knowing the difference between a website and a landing page.","O cliente raramente chega sabendo a diferença entre site e landing page."],
+    ['Feito para ser visto',"A point of view","Um ponto de vista","Prices are easy to compare. The way of thinking is what makes one studio different from another.","Preço é fácil de comparar. O jeito de pensar é o que diferencia um estúdio do outro."],
+    ['Do primeiro contato',"Hiring for the first time","Contratar pela primeira vez","Seeing every step makes the investment feel safer.","Ver cada etapa deixa o investimento mais seguro."],
+    ['Um estúdio daqui',"Near the client","Perto do cliente","Being from the region builds trust, and it also helps people find the studio on Google.","Ser da região dá confiança e também ajuda o estúdio a ser encontrado no Google."],
+    ['#glossario',"Plain words","Palavras simples","Nobody likes to hire something they don't understand.","Ninguém gosta de contratar o que não entende."],
+    ['Antes de pedir',"Price and deadline","Preço e prazo","These are the questions people feel awkward asking, so the page answers first.","São as perguntas que dão vergonha de fazer, então a página responde antes."],
+    ['#contato',"Only two options","Só duas opções","With less to choose from, the first message is easier to send.","Com menos para escolher, fica mais fácil mandar a primeira mensagem."]]},
+  bruna:{f:['Dermatology and trichology','Dermatologia e tricologia'],c:G,o:O.site,m:'m0 m3 m5',h:[
+    ['',"Quiet on purpose","Calma de propósito","She avoids big promises, so the page had to speak in a low voice too.","Ela evita grandes promessas, então a página também precisava falar baixo."],
+    ['Não gosto de promessas',"A sentence that filters","Uma frase que filtra","It draws people who want honest answers and sets expectations early.","Atrai quem quer respostas honestas e já alinha a expectativa."],
+    ['Tratar a causa',"Her specialty","A especialidade dela","Many people don't know a dermatologist can focus on hair. The close-up makes it clear.","Muita gente não sabe que existe dermatologista focado em cabelo. A imagem de perto deixa isso claro."],
+    ['Pele e cabelo',"Two different patients","Dois pacientes diferentes","Someone losing hair and someone with acne are looking for different things.","Quem perde cabelo e quem tem acne procuram coisas diferentes."],
+    ['O que tratamos',"Grouped to be read","Em grupos, para ler","She treats many conditions, and one long list would make people give up halfway.","São muitos tratamentos, e uma lista única faria a pessoa desistir no meio."],
+    ['#resultados',"Your own conclusion","A sua conclusão","Moving the bar yourself is more convincing than reading that it works.","Mover a barra convence mais do que ler que funciona."],
+    ['Meu compromisso',"Care that continues","Cuidado que continua","Hair takes months to respond, so people need to know they won't be alone after the appointment.","O cabelo leva meses para responder, e a pessoa precisa saber que não fica sozinha depois da consulta."],
+    ['Prazer, eu sou',"The introduction comes late","A apresentação vem depois","By now people know how she thinks, and meeting her means more.","Aqui a pessoa já sabe como ela pensa, e conhecê-la vale mais."],
+    ['#duvidas',"Practical matters","Questões práticas","Insurance, payment and address are what people check right before booking.","Convênio, pagamento e endereço são o que se confere antes de agendar."],
+    ['#local',"The map beside the button","O mapa ao lado do botão","Knowing how to get there is often the last thing missing.","Saber como chegar costuma ser o que falta para decidir."]]},
+  felipe:{f:['Dermatology','Dermatologia'],c:'Guarapuava and Castro, PR',p:'Guarapuava e Castro, PR',o:O.site,m:'m0 m2 m3',h:[
+    ['',"No rush","Sem pressa","His appointments are unhurried, and the first screen had to feel the same.","A consulta dele é sem pressa, e a primeira tela precisava passar a mesma sensação."],
+    ['Cada pele',"Trust before treatments","Confiança antes dos tratamentos","Choosing a doctor is personal. Offering procedures right away would feel like a shop.","Escolher um médico é pessoal. Oferecer procedimentos logo de cara pareceria uma loja."],
+    ['O que te traz',"In the patient's words","Com as palavras do paciente","Few people know the word alopecia. Everyone knows when their hair is falling out.","Pouca gente conhece a palavra alopecia. Todo mundo percebe quando o cabelo está caindo."],
+    ['Formação sólida',"Training in the middle","A formação no meio","Credentials carry more weight once people have recognised their own problem.","O currículo pesa mais depois que a pessoa já reconheceu o próprio problema."],
+    ['Quem já passou',"Reviews about care","Avaliações sobre cuidado","A patient can't judge technique beforehand, so the quotes are about how he listens and explains.","O paciente não consegue avaliar a técnica antes, então as frases falam de como ele escuta e explica."],
+    ['Sua pele merece',"One link for each city","Um link para cada cidade","He works in Guarapuava and Castro, and a single button would send people to the wrong clinic.","Ele atende em Guarapuava e em Castro, e um botão só mandaria gente para a clínica errada."]]},
+  gfarq:{f:['Architecture and interiors','Arquitetura e interiores'],c:G,o:O.site,m:'m0 m2 m4',h:[
+    ['',"Burgundy as identity","Bordô como identidade","It is an unusual colour in this field, which makes the studio easier to recognise.","É uma cor incomum na área, e isso ajuda a reconhecer o escritório."],
+    ['Cada projeto começa',"Listening comes first","Escutar vem primeiro","That is how the studio works, so its way of thinking appears before the portfolio.","É assim que o escritório trabalha, então o jeito de pensar aparece antes do portfólio."],
+    ['Ambientes feitos',"Projects with names","Projetos com nome","A name is easier to remember, and to mention when asking for something similar.","Um nome é mais fácil de lembrar e de citar na hora de pedir algo parecido."],
+    ['Do primeiro traço',"Photos explain faster","A foto explica mais rápido","The name of a service says little to someone building for the first time.","O nome de um serviço diz pouco para quem constrói pela primeira vez."],
+    ['.mt',"Room to imagine","Espaço para imaginar","After so much information, people need a moment to picture their own house.","Depois de tanta informação, a pessoa precisa de um momento para imaginar a própria casa."],
+    ['Transformamos casas',"The person behind it","A pessoa por trás","In a small studio, people hire Gislaine as much as the project.","Em um escritório pequeno, contrata-se a Gislaine tanto quanto o projeto."],
+    ['Vamos conversar',"A light ending","Um final leve","An invitation to talk weighs less than a request for a quote.","Um convite para conversar pesa menos do que um pedido de orçamento."]]},
+  raiane:{f:['Facial aesthetics','Estética facial'],c:G,o:O.site,m:'v:raiane m1 m3',h:[
+    ['',"The specialty at once","A especialidade de cara","She is known for work on the profile, so nobody should have to read to find out.","Ela é conhecida pelo trabalho no perfil, e ninguém deveria precisar ler para descobrir."],
+    ['Olá, eu sou',"The person early on","A pessoa logo no começo","It is hard to trust your face to someone you have never seen.","É difícil confiar o próprio rosto a alguém que você nunca viu."],
+    ['Há quanto tempo',"The real reason","O motivo real","Many people avoid photos for years before looking for a clinic. The page speaks to them.","Muita gente foge de fotos por anos antes de procurar uma clínica. A página fala com elas."],
+    ['Tratamentos',"Faces before terms","Rostos antes de termos","A word like rhinomodelling means little until you see which part it changes.","Uma palavra como rinomodelação diz pouco até você ver que parte ela muda."],
+    ['#resultados',"Nothing to distract","Sem distração","The change is subtle, and anything else on the screen would hide it.","A mudança é sutil, e qualquer outra coisa na tela esconderia."],
+    ['O que dizem',"Plain reviews","Avaliações simples","A quote convinces more when it doesn't look like an advert.","Uma frase convence mais quando não parece anúncio."],
+    ['.how',"The fear of looking artificial","O medo de ficar artificial","It is what most holds people back, so she answers it directly.","É o que mais segura as pessoas, então ela responde direto."],
+    ['#duvidas',"Almost booking","Quase agendando","Recovery and duration are the doubts of someone who has nearly decided.","Recuperação e duração são dúvidas de quem já está quase decidindo."],
+    ['Conquiste o',"Back to the profile","De volta ao perfil","The same angle returns to remind people why they came.","O mesmo ângulo volta para lembrar por que a pessoa veio."]]},
+  gabriele:{f:['Nutrition','Nutrição'],c:G,o:O.site,m:'v:gabriele m1 m5',h:[
+    ['',"From her own logo","Do próprio logo","The cherry was already part of her brand, so the page couldn't be mistaken for another nutritionist's.","A cereja já era da marca dela, e assim a página não se confunde com a de outra nutricionista."],
+    ['Meu trabalho vai',"Real food first","Comida de verdade primeiro","People tired of strict diets need to see that this is something else.","Quem cansou de dieta restritiva precisa ver que aqui é diferente."],
+    ['Prazer, Gabriele',"A close tone","Um tom próximo","Talking about weight is personal, and formal writing would push people away.","Falar de peso é pessoal, e um texto formal afastaria as pessoas."],
+    ['#atendimento',"Different goals","Objetivos diferentes","She sees people who train and people who want to lose weight. Each needs to find their place.","Ela atende quem treina e quem quer emagrecer. Cada um precisa encontrar o seu lugar."],
+    ['Do primeiro papo',"No forbidden list","Sem lista de proibições","Many people fear leaving with a list of what they can't eat. The steps show another way.","Muita gente tem medo de sair com uma lista do que não pode. As etapas mostram outro caminho."],
+    ['O antes e depois',"No photos of bodies","Sem fotos de corpo","Comparing bodies can hurt and goes against her professional ethics, so the routine is compared.","Comparar corpos pode machucar e foge da ética da profissão, então a comparação é da rotina."],
+    ['#avaliacoes',"Said by others","Dito por outros","Patients praise how she listens, something she couldn't say about herself.","Os pacientes elogiam a escuta dela, algo que ela não poderia dizer de si mesma."],
+    ['#para-quem',"Is it for me?","É para mim?","It is the silent question of anyone still unsure, so it gets a direct answer.","É a pergunta silenciosa de quem ainda está em dúvida, então ganha resposta direta."],
+    ['#duvidas',"Fewer repeated messages","Menos mensagens repetidas","What is answered here doesn't need to be typed again on WhatsApp.","O que é respondido aqui não precisa ser digitado de novo no WhatsApp."],
+    ['Sua mudança',"A single decision","Uma decisão só","Everything has been explained by now, so nothing competes with the button.","Aqui tudo já foi explicado, então nada compete com o botão."]]},
+  bramblefoot:{f:['Festival (fictional)','Festival (fictício)'],o:['Web design','Web design'],m:'m0 m1 m2',h:[
+    ['',"A character to remember","Um personagem para lembrar","Many festivals offer similar things. A creature gives this one a face.","Muitos festivais oferecem coisas parecidas. Uma criatura dá um rosto a este."],
+    ['.mos',"The atmosphere","O clima","It is what people pay for, and photos carry it better than a description.","É por ele que as pessoas pagam, e a foto passa isso melhor que uma descrição."],
+    ['Something odd',"A reason to talk","Um motivo para comentar","A legend gives people a story to tell friends before they buy a ticket.","Uma lenda dá uma história para contar aos amigos antes de comprar o ingresso."],
+    ["What's out there","Planning the day","Planejar o dia","Someone already choosing where to go is halfway to buying a ticket.","Quem já está escolhendo aonde ir está perto de comprar o ingresso."],
+    ['Come and join',"More than an audience","Mais que plateia","People who take part tend to bring others along.","Quem participa costuma levar mais gente."],
+    ['Book your tickets',"The practical part","A parte prática","Dates and tickets need to be clear, so the jokes step back here.","Datas e ingressos precisam ser claros, então a brincadeira diminui aqui."],
+    ['.band',"For the undecided","Para quem está em dúvida","Few people buy on the first visit. An e-mail keeps the festival in mind.","Pouca gente compra na primeira visita. Um e-mail mantém o festival na lembrança."],
+    ['Our friends',"Sponsors in the scene","Patrocinadores na cena","A plain row of logos would break the story at the very end.","Uma fileira comum de logos quebraria a história bem no final."]]},
+  waveform:{f:['Music software (fictional)','Software de música (fictício)'],o:['Web design','Web design'],h:[
+    ['',"Sound you can see","Som que dá para ver","Software screens tend to look alike. Light that moves like a wave says music without another picture of a mixing desk.","Telas de software costumam se parecer. Uma luz que se move como onda fala de música sem mais uma foto de mesa de som."],
+    ['.files',"Will it work for me?","Vai funcionar para mim?","Musicians have years of old files. Knowing they still open removes the biggest reason not to switch.","Quem faz música tem anos de arquivos guardados. Saber que eles ainda abrem tira o maior motivo para não trocar."],
+    ['.phone',"An idea in the hand","A ideia na mão","Songs rarely start at a desk, so the phone gets more space than the computer.","Uma música raramente começa na mesa, então o celular ganha mais espaço que o computador."],
+    ['#make',"Tools with a shape","Ferramentas com forma","Features are hard to picture. An object for each one makes them easier to tell apart.","É difícil imaginar uma função. Um objeto para cada uma ajuda a diferenciar."],
+    ['#start',"The empty project","O projeto vazio","It is where most beginners give up, so the page offers a place to begin.","É onde muita gente desiste no começo, então a página oferece um ponto de partida."],
+    ['#try',"A change of colour","Uma mudança de cor","Pink had only appeared in details until now. Saving it makes the invitation feel new.","Até aqui o rosa só aparecia nos detalhes. Guardar a cor faz o convite parecer novo."]]},
+  sunday:{f:['Tableware brand (fictional)','Marca de louças (fictícia)'],o:['Web design','Web design'],h:[
+    ['',"Dots, lines and crosses","Pontos, linhas e cruzes","A table is round plates and straight cutlery. Using those same shapes lets the brand be recognised even without the logo.","Uma mesa é feita de pratos redondos e talheres retos. Usar essas formas faz a marca ser reconhecida mesmo sem o logo."],
+    ['#types',"Nobody shops by code","Ninguém compra por código","People come for a jug, not for a collection name, so the pieces come first.","A pessoa vem atrás de uma jarra, não do nome de uma coleção, então as peças vêm primeiro."],
+    ['#pairs',"A fault that sells","Um defeito que vende","Handmade colours never repeat. Saying it early turns a possible complaint into a reason to buy.","Cor feita à mão nunca se repete. Dizer isso logo transforma uma possível reclamação em motivo para comprar."],
+    ['#walls',"Room to grow","Espaço para crescer","Nobody buys plates every month. Prints and vases give people a reason to come back.","Ninguém compra prato todo mês. Quadros e vasos dão um motivo para voltar."],
+    ['#use',"A pause from selling","Uma pausa na venda","After so many products, a short break reminds people what a table is for.","Depois de tantos produtos, uma pausa lembra para que serve uma mesa."],
+    ['#collections',"For the undecided","Para quem está em dúvida","Some people only know the mood they want. Colour gives them a way in.","Tem gente que só sabe o clima que quer. A cor dá um caminho para começar."],
+    ['#letter',"A fair exchange","Uma troca justa","Small batches sell out, so leaving an email brings something real in return.","Lotes pequenos acabam rápido, então deixar o e-mail traz algo real em troca."]]},
+  stopbath:{f:['Film photography journal (fictional)','Revista de fotografia em filme (fictícia)'],o:['Web design','Web design'],pg:[['Blog','Blog',0],['Article','Artigo',4]],h:[
+    ['',"Dark for a reason","Escuro por um motivo","Darkrooms are lit by an orange lamp. The whole palette comes from there, so it belongs to the subject and not to a trend.","Laboratórios de revelação têm uma lâmpada laranja. A paleta inteira vem daí, então ela é do assunto e não de uma moda."],
+    ['#articles',"Only one in colour","Só uma em cor","Six strong photos compete with each other. Keeping five in black and white gives the eye a place to start.","Seis fotos fortes competem entre si. Deixar cinco em preto e branco dá ao olhar um lugar para começar."],
+    ['#print',"Ask after showing","Pedir depois de mostrar","Nobody subscribes to something they haven't seen, so the invitation comes after the articles.","Ninguém assina o que ainda não viu, então o convite vem depois dos artigos."],
+    ['#faq',"For beginners too","Para quem está começando","Film can feel like a closed club. Simple answers show that nobody needs a lab at home.","Fotografia em filme pode parecer um clube fechado. Respostas simples mostram que ninguém precisa de um laboratório em casa."],
+    ['#article',"Made for long reading","Feito para ler com calma","People stay for the story, so the effects step back once the text begins.","A pessoa fica pela história, então os efeitos recuam quando o texto começa."],
+    ['#text',"One cold picture","Uma imagem fria","After so much orange, a blue photo gives the eyes a rest halfway through the text.","Depois de tanto laranja, uma foto azul descansa o olhar no meio do texto."]]},
+  cloe:{f:['Oral surgery','Cirurgia oral'],c:G,o:O.site,m:'m0 m1 m5',h:[
+    ['',"Fear comes first","O medo vem primeiro","It is what makes people put off surgery, so it couldn't be left for later.","É ele que faz adiar a cirurgia, então não dava para deixar para depois."],
+    ['Medo de dentista',"Feeling understood","Sentir que entendem","Someone who sees their own fear written down keeps reading.","Quem vê o próprio medo escrito continua lendo."],
+    ['Tratamentos',"Treatments only now","Tratamentos só agora","Surgical terms are less scary once the fear has been answered.","Termos de cirurgia assustam menos depois que o medo foi respondido."],
+    ['Seu tratamento',"No surprises","Sem surpresas","Anxious patients feel safer when they know the next step.","Quem tem ansiedade se sente melhor sabendo o próximo passo."],
+    ['#resultados',"A reason to go ahead","Um motivo para ir em frente","After the fear and the steps, people need to see what they gain.","Depois do medo e das etapas, a pessoa precisa ver o que ganha."],
+    ['Dra. Jessica',"Who will be there","Quem vai estar lá","For someone nervous, the dentist matters more than the equipment.","Para quem está com medo, a dentista importa mais que o equipamento."],
+    ['Um espaço',"Seen beforehand","Visto antes","A place you already know is less frightening when you arrive.","Um lugar que você já conhece assusta menos na chegada."],
+    ['Antes de começar',"Fear once more","O medo, mais uma vez","It is the doubt that stops people, so it opens the list.","É a dúvida que trava as pessoas, então ela abre a lista."],
+    ['#contato',"A small step","Um passo pequeno","Booking surgery is a lot to ask. A conversation is easier to accept.","Marcar uma cirurgia é pedir muito. Uma conversa é mais fácil de aceitar."]]},
+  mazon:{f:['Dentistry','Odontologia'],c:G,o:O.site,m:'m0 m2 m5',h:[
+    ['',"Hard to forget","Difícil de esquecer","Many dental pages open with the same white smile. This one needed its own image.","Muitas páginas de dentista abrem com o mesmo sorriso branco. Esta precisava de uma imagem própria."],
+    ['Cada parte',"Showing the value","Mostrar o valor","People pay for an implant they will never see. Taking it apart explains the cost.","A pessoa paga por um implante que nunca vai ver. Mostrar as peças explica o custo."],
+    ['Quem cuida de você',"A name and a face","Nome e rosto","Patients tend to choose the dentist first and the treatment later.","O paciente costuma escolher primeiro o dentista e depois o tratamento."],
+    ['Um dia no',"The first visit","A primeira visita","Seeing the way beforehand makes it easier to walk in.","Ver o caminho antes facilita entrar pela porta."],
+    ['#missao',"Values with proof","Valores com prova","A mission statement alone sounds generic, so real numbers sit beside it.","Uma missão sozinha soa genérica, então os números reais ficam junto."],
+    ['Sete formas',"One treatment at a time","Um tratamento por vez","Seven together would look like a price list, and people only came for one.","Sete juntos pareceriam uma tabela, e a pessoa veio por causa de um."],
+    ['.why',"Before it hurts","Antes de doer","Many people only see a dentist when in pain. This gives them a reason to go earlier.","Muita gente só vai ao dentista com dor. Aqui há um motivo para ir antes."],
+    ['O que dizem',"Someone else's word","A palavra de outra pessoa","In a city this size, a neighbour's opinion weighs more than the clinic's.","Em uma cidade deste tamanho, a opinião de um vizinho pesa mais que a da clínica."],
+    ['.plan',"For whoever is in pain","Para quem está com dor","In an emergency nobody reads a whole page, so this contact had to stand out.","Na urgência ninguém lê a página inteira, então este contato precisava se destacar."],
+    ['Quero cuidar',"The patient's own sentence","A frase do paciente","The title is what the person would say out loud when deciding.","O título é o que a pessoa diria em voz alta ao decidir."]]},
+  m042:{f:['Custom furniture','Marcenaria sob medida'],c:G,o:O.site,m:'m0 m3 m6',h:[
+    ['',"Real work first","Trabalho real primeiro","Anyone can promise custom furniture. Finished rooms prove it.","Qualquer um promete móvel sob medida. Ambiente pronto comprova."],
+    ['Bonito é quando',"Why pay more","Por que pagar mais","Custom furniture costs more, and daily use is what justifies it.","Móvel sob medida custa mais, e o uso do dia a dia é o que justifica."],
+    ['Móveis planejados',"Organised by room","Organizado por ambiente","People look for a kitchen or a bedroom, rarely for joinery.","As pessoas procuram uma cozinha ou um quarto, raramente uma marcenaria."],
+    ['#detalhes',"Where quality shows","Onde a qualidade aparece","From a distance most furniture looks alike. The finish is what sets it apart.","De longe, os móveis parecem iguais. O acabamento é o que diferencia."],
+    ['Materiais que',"Understanding the budget","Entender o orçamento","Knowing what each material does makes the price easier to accept.","Saber o que cada material faz deixa o preço mais fácil de aceitar."],
+    ['Do 3D',"Proof of delivery","Prova de entrega","Buying something that doesn't exist yet takes trust, and finished projects help.","Comprar algo que ainda não existe pede confiança, e projetos entregues ajudam."],
+    ['042 é o DDD',"A name that needs its story","Um nome que pede a história","Without the explanation, 042 is only a number. With it, the brand belongs to the city.","Sem a explicação, 042 é só um número. Com ela, a marca é da cidade."],
+    ['Processo',"One company, all steps","Uma empresa, todas as etapas","Design and production under the same roof mean fewer people to chase.","Projeto e produção no mesmo lugar significam menos gente para cobrar."],
+    ['#avaliacoes',"Reviews about deadlines","Avaliações sobre prazo","Delays are a common fear with joinery, and clients answer it better than the company.","Atraso é um medo comum com marcenaria, e os clientes respondem melhor que a empresa."],
+    ['#duvidas',"Custom or modular","Sob medida ou modulado","People compare the two before asking for a price, so the page helps them do it.","As pessoas comparam os dois antes de pedir preço, então a página ajuda."],
+    ['#contato',"Easy to begin","Fácil de começar","Picking a room takes less effort than writing a message from scratch.","Escolher um ambiente dá menos trabalho do que escrever uma mensagem do zero."]]}
+};
+const pv=document.getElementById('pv'),pvs=pv.querySelector('.pv-s');
+let vio,live=null;
+const FW=1280,norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+function openProject(k){
+  const p=PR[k],L=lang==='pt'?1:0,site=p.h&&!small.matches;
+  const m=t=>{
+    if(t.startsWith('v:')){const n=t.slice(2);return `<video style="--r:${P[n].r}" src="${M+n}.mp4" poster="${M+n}.jpg" muted loop playsinline preload="metadata"${reduce?' controls':''}></video>`}
+    const [,n,q]=t.split(':'),[r,u]=n?[q,S+n+'.jpg']:t[0]==='g'?[1.416,`${M}guide-${t.slice(1)}.jpg`]:[.462,`${S}${k}-${t}.jpg`];
+    return `<img style="--r:${r}" src="${u}" alt="" loading="lazy">`};
+  const txt=s=>`<h4>${s[1+L]}</h4><p>${s[3+L]}</p>`,row=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:'';
+  const sec=s=>`<section>${s[0].map(r=>`<div class="pv-r">${r.split(' ').map(m).join('')}</div>`).join('')}<div class="pv-c">${txt(s)}</div></section>`;
+  const phone=p.m&&[[p.m],...PH,'Many people arrive from Instagram, so this is the version they see first.','Muita gente chega pelo Instagram, então esta é a primeira versão que vê.'];
+  /* on a phone the site is shown as its film, then its phone version */
+  const ph=phone?[phone]:[],st=p.h?(site?ph:[[['v:'+k],...p.h[0].slice(1)],...ph]):p.s,texts=site?[...p.h,...ph]:st;
+  live=null;
+  pvs.classList.toggle('site',!!site);
+  pvs.innerHTML=`<div class="pv-m">${site?`<div class="pv-w"><div class="pv-f"><img src="${M+k}.jpg" alt=""><iframe title="${P[k].n}" tabindex="-1" inert></iframe><div class="pv-l" role="status">${L?'Carregando':'Loading'} <span aria-hidden="true">0%</span></div></div></div>`:''}${st.map(sec).join('')}</div>
+  <div class="pv-a"><div class="pv-h"><span class="pv-k">${p.f[L]}</span><h3 id="pvT">${P[k].n}</h3>${site&&p.pg?`<div class="filters pv-p">${p.pg.map((g,i)=>`<button type="button" data-i="${g[2]}" aria-pressed="${!i}">${g[L]}</button>`).join('')}</div>`:''}<div class="pv-t">${texts.map((s,i)=>`<div${i?'':' class="on"'}>${txt(s)}</div>`).join('')}</div></div>
+  <dl class="pv-e">${row(L?'Escopo':'Scope',p.o[L])}${row(L?'Local':'Place',L&&p.p||p.c)}</dl></div>`;
+  pv.querySelector('.pv-x').textContent=L?'Fechar':'Close';
+  if(vio)vio.disconnect();
+  vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!reduce?e.target.play().catch(()=>{}):e.target.pause()),{root:pvs,threshold:.15});
+  pvs.querySelectorAll('video').forEach(v=>{v.muted=true;vio.observe(v)});
+  if(!pv.open){grid.querySelectorAll('video').forEach(v=>v.pause());document.documentElement.style.overflow='hidden';pv.showModal()}
+  pvs.scrollTop=0;
+  if(site)runSite(k,p);
+}
+/* size of each page in bytes, for the loading bar */
+const SZ={sunday:4885287,waveform:640659,stopbath:965047,bramblefoot:384207,bruna:4376529,chami:7155665,cloe:933164,felipe:1314901,gabriel:1661404,gabriele:3086209,gfarq:4477551,lownasite:3492475,m042:4655521,mazon:2026071,raiane:2231528};
+/* the real page, driven by the scroll of the window */
+async function runSite(k,p){
+  const w=pvs.querySelector('.pv-w'),f=w.querySelector('iframe'),me=live={w,f,max:0,at:[]};
+  const size=()=>{const s=w.clientWidth/FW;me.h=pvs.clientHeight;f.style.cssText=`width:${FW}px;height:${Math.ceil(me.h/s)}px;transform:scale(${s})`;me.s=s};
+  size();w.style.height=me.h*2+'px';
+  const ld=w.querySelector('.pv-l'),pct=v=>{ld.querySelector('span').textContent=Math.round(v*100)+'%'};
+  try{
+    const r=await fetch(`assets/sites/${k}/page.txt`);if(!r.ok)throw 0;
+    let h='',got=0;const rd=r.body.getReader(),td=new TextDecoder();
+    for(;;){const {done,value}=await rd.read();if(live!==me){rd.cancel().catch(()=>{});return}if(done)break;got+=value.length;h+=td.decode(value,{stream:true});pct(Math.min(.95,got/SZ[k]*.95))}
+    h+=td.decode();
+    if(!/^\s*<!doctype/i.test(h))h='<!doctype html><meta charset="utf-8"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>'+h;
+    const add='<style>html{scroll-behavior:auto!important;scrollbar-width:none}::-webkit-scrollbar{display:none}</style>';
+    f.srcdoc=/<\/head>/i.test(h)?h.replace(/<\/head>/i,()=>add+'</head>'):h+add;
+    await new Promise((ok,no)=>{f.onload=ok;setTimeout(no,15000)});
+  }catch(e){if(live===me){live=null;w.outerHTML=`<div class="pv-r"><video style="--r:1.6" src="${M+k}.mp4" poster="${M+k}.jpg" muted loop autoplay playsinline></video></div>`}return}
+  const d=f.contentDocument,fw=f.contentWindow;if(live!==me||!d)return;
+  const heads=[...d.querySelectorAll('h1,h2,h3,h4,p,blockquote')].map(e=>[e,norm(e.getAttribute('aria-label')||e.textContent)]);
+  const els=p.h.map(s=>{if(!s[0])return null;if(/^[#.]/.test(s[0]))return d.querySelector(s[0]);const n=norm(s[0]),x=heads.find(e=>e[1].startsWith(n))||heads.find(e=>e[1].includes(n));return x&&(x[0].closest('section,footer,article')||x[0])});
+  me.measure=()=>{
+    if(live!==me)return;size();
+    const max=d.documentElement.scrollHeight-fw.innerHeight;
+    me.at=els.map(e=>e?e.getBoundingClientRect().top+fw.scrollY:0);
+    if(Math.abs(max-me.max)>4){const keep=me.max&&pvs.scrollTop/(w.offsetHeight-me.h);me.max=max;w.style.height=me.h+Math.min(max*me.s,12000)+'px';if(keep&&keep<1)pvs.scrollTop=keep*(w.offsetHeight-me.h)}
+    follow()};
+  me.measure();pct(1);f.classList.add('on');
+  new ResizeObserver(()=>me.measure()).observe(d.body);new ResizeObserver(()=>me.measure()).observe(pvs);
+}
+/* the explanation follows what is on screen */
+function follow(){
+  const t=[...pvs.querySelectorAll('.pv-t>div')],ss=[...pvs.querySelectorAll('.pv-m section')],top=pvs.getBoundingClientRect().top,mid=top+pvs.clientHeight*.55;let k=0;
+  if(live&&live.max){
+    const l=live,y=Math.max(0,Math.min(1,pvs.scrollTop/(l.w.offsetHeight-l.h)))*l.max,fw=l.f.contentWindow;
+    fw.scrollTo({top:y,behavior:'instant'});
+    l.at.forEach((a,i)=>{if(i&&a&&a<y+fw.innerHeight*.5)k=i});
+    if(ss[0]&&ss[0].getBoundingClientRect().top<mid)k=t.length-1;
+  }else if(!pvs.classList.contains('site')){
+    ss.forEach((s,i)=>{if(s.getBoundingClientRect().top<mid)k=i});
+    if(pvs.scrollTop<8)k=0;else if(pvs.scrollTop+pvs.clientHeight>pvs.scrollHeight-8)k=ss.length-1;
+  }
+  t.forEach((d,i)=>d.classList.toggle('on',i===k));
+  const pg=[...pvs.querySelectorAll('.pv-p button')],cur=pg.filter(b=>+b.dataset.i<=k).pop();pg.forEach(b=>b.setAttribute('aria-pressed',b===cur));
+}
+pvs.addEventListener('scroll',follow,{passive:true});
+/* projects with more than one page: jump to it */
+pvs.addEventListener('click',e=>{const b=e.target.closest('.pv-p button');if(b&&live&&live.max)pvs.scrollTop=Math.min(1,live.at[b.dataset.i]/live.max)*(live.w.offsetHeight-live.h)});
+grid.addEventListener('click',e=>{const b=e.target.closest('.p');if(b)openProject(b.dataset.k)});
+pv.addEventListener('close',()=>{if(pv.open)return;
+  live=null;pvs.innerHTML='';document.documentElement.style.overflow='';
+  grid.querySelectorAll('.md').forEach(m=>{const v=m.querySelector('video');if(m.on&&v)v.play().catch(()=>{})})});
+pv.addEventListener('click',e=>{if(e.target===pv||e.target.closest('.pv-x'))pv.close()});
+
+/* ---------- clouds ---------- */
+(function(){
+  const sky=document.getElementById('sky');
+  const cl=[[-34,-30,90,120,44],[38,-40,100,120,56],[8,20,84,110,62]];
+  cl.forEach(([x,y,w,h,s],i)=>{const d=document.createElement('div');d.className='cloud';Object.assign(d.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%',animationDuration:s+'s',animationDirection:i%2?'alternate-reverse':'alternate'});sky.insertBefore(d,sky.firstChild)});
+})();
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+let archiveReady=false;
+function show(t){
+  tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).classList.toggle('on',on)});
+  if(t.id==='t-archive'&&!archiveReady){archiveReady=true;initArchive()}
+  const top=document.querySelector('main').offsetTop;if(scrollY>top)scrollTo({top:innerWidth<=900?document.querySelector('main').offsetTop:0,behavior:'instant'});
+  dispatchEvent(new Event('scroll'));
+}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b)));
+document.querySelector('[role=tablist]').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n)}});
+
+/* ---------- archive: endless canvas you drag around ---------- */
+function initArchive(){
+  const cv=document.getElementById('canvas');
+  /* eight columns, every piece appears once; + = motion poster, the rest are stills. Ratio comes from the name: m = phone, T = 4:5 post */
+  const K=['+bruna cloe-c1 +sunday m042-m3 +gabriel','chami-m6 +waveform +mazon feed-2 raiane-d0','+felipe gabriele-d0 cloe-c2 +stopbath bramblefoot-m0','+chami gfarq-m0 +cloe +lowna-texture raiane-d3','+bramblefoot felipe-m2 gabriele-d9 abica-c2 +m042','gf-type bruna-d3 cloe-c3 mazon-m0 +gfarq','gabriele-m1 bramblefoot-d3 abica-c1 felipe-d3 m042-d5','gfarq-d3 +raiane mazon-d3 feed-9 chami-d3'].map(s=>s.split(' '));
+  const cols=K.length,GAP=28,tiles=[],colH=[];
+  let tw,gx,W;
+  K.forEach((ks,c)=>ks.forEach(k=>{
+    const t=document.createElement('div');t.className='t';const im=new Image();im.alt='';im.draggable=false;t.appendChild(im);cv.appendChild(t);
+    const r=/-m\d$|^\+raiane$/.test(k)?1298/600:/-c\d$|^feed|gold|texture/.test(k)?1.25:.625;
+    tiles.push({t,c,r,im,src:k[0]==='+'?M+k.slice(1)+'.jpg':'assets/work/p/'+k+'.jpg'});
+  }));
+  /* tiles grow with the window so a column is always taller than the screen */
+  function size(){
+    tw=Math.round(Math.max(innerWidth<=900?210:300,cv.clientHeight*.31,innerWidth/6.6));gx=tw+GAP;W=gx*cols;
+    for(let c=0;c<cols;c++)colH[c]=0;
+    tiles.forEach(o=>{o.h=Math.round(tw*o.r);o.y=colH[o.c];colH[o.c]+=o.h+GAP;o.t.style.width=tw+'px';o.t.style.height=o.h+'px'});
+  }
+  size();addEventListener('resize',size);
+  let ox=-40,oy=-30,vx=reduce?0:-.25,vy=reduce?0:-.12,drag=false,lx,ly,lt;
+  const mod=(a,n)=>((a%n)+n)%n;
+  function draw(){
+    const vw=cv.clientWidth,vh=cv.clientHeight;
+    tiles.forEach(o=>{
+      const x=mod(o.c*gx+ox+gx,W)-gx,s=o.h+GAP,y=mod(o.y+oy-o.c%3*tw*.45+s,colH[o.c])-s;
+      o.t.style.transform=`translate(${x}px,${y}px)`;
+      if(o.src&&x<vw+gx&&y<vh+400){o.im.src=o.src;o.src=''}
+    });
+  }
+  (function loop(){if(!drag){ox+=vx;oy+=vy;const f=.94;if(Math.abs(vx)>.3)vx*=f;if(Math.abs(vy)>.3)vy*=f}draw();requestAnimationFrame(loop)})();
+  cv.addEventListener('pointerdown',e=>{drag=true;cv.classList.add('drag');cv.setPointerCapture(e.pointerId);lx=e.clientX;ly=e.clientY;lt=performance.now();vx=vy=0});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly,now=performance.now(),dt=Math.max(8,now-lt);ox+=dx;oy+=dy;vx=dx/dt*16;vy=dy/dt*16;lx=e.clientX;ly=e.clientY;lt=now});
+  const up=()=>{drag=false;cv.classList.remove('drag')};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+}
+
+/* ---------- language: English is the default, Portuguese comes from data-pt ---------- */
+const tr=[...document.querySelectorAll('[data-pt]')].map(el=>({el,en:el.innerHTML,pt:el.dataset.pt}));
+const langM=document.getElementById('langM');
+function setLang(l){
+  if(l===lang)return;lang=l;
+  document.documentElement.lang=l==='pt'?'pt-BR':'en';
+  tr.forEach(t=>t.el.innerHTML=t[l]);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  langM.textContent=l==='pt'?'EN':'PT';langM.setAttribute('aria-label',l==='pt'?'Switch to English':'Mudar para português');
+  drawFilters();render(group);
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+langM.addEventListener('click',()=>setLang(lang==='pt'?'en':'pt'));
+
+/* ---------- profile panel: docked at the top, leaves on scroll, opens over the work on demand ---------- */
+(function(){
+  const btn=document.getElementById('sideBtn'),side=document.getElementById('side'),b=document.body.classList;
+  let shut=false,over=false,overAt=0,top=true;
+  function apply(){
+    const docked=top&&!shut;
+    b.toggle('wide',!docked);b.toggle('hide',!docked&&!over);
+    btn.setAttribute('aria-expanded',docked||over);
+  }
+  addEventListener('scroll',()=>{
+    const y=scrollY,t=document.getElementById('v-about').classList.contains('on')||(top?y<60:y<8); /* About keeps the panel docked */
+    if(over&&Math.abs(y-overAt)>80)over=false;
+    if(t&&!top)over=false;
+    top=t;apply();
+  },{passive:true});
+  btn.addEventListener('click',()=>{
+    if(top){shut=!shut;over=false}else{over=!over;overAt=scrollY}
+    apply();
+  });
+  document.querySelector('main').addEventListener('pointerdown',()=>{if(over){over=false;apply()}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&over){over=false;apply();btn.focus()}});
+})();
+
+/* ---------- copy e-mail ---------- */
+document.getElementById('copy').addEventListener('click',function(){
+  const b=this,done=()=>{b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1600)};
+  const pick=()=>{const r=document.createRange();r.selectNodeContents(b.firstElementChild);const s=getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy')){s.removeAllRanges();done()}}catch(e){}};
+  try{navigator.clipboard.writeText(b.dataset.mail).then(done,pick)}catch(e){pick()}
+});
+</script>
+</body>
+</html>
