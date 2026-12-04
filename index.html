@@ -212,13 +212,14 @@ main{margin-left:calc(var(--side) + env(safe-area-inset-left,0px));padding:0 env
 .about .bio{margin:0;font-family:var(--f-serif);font-weight:500;font-size:clamp(25px,3vw,52px);line-height:1.16;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
 .about .bio em{color:var(--ink-2)}
 .xp{margin-top:clamp(56px,7vw,112px);display:grid;gap:clamp(26px,2.7vw,42px)}
-.xp .r{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) 112px;gap:4px 28px;align-items:start}
+.xp .r{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:4px 28px;align-items:start}
 .xp .co{font-family:var(--f-wide);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(24px,3vw,52px);line-height:.95;letter-spacing:-.02em;word-spacing:.04em}
 .xp .old .co{color:var(--ink-3)}
 .xp .rl{display:block;font-weight:500;line-height:1.35}
 .xp .d{display:block;margin-top:3px;color:var(--ink-2);font-size:14px;line-height:1.45}
-.xp .mono{color:var(--ink-2);text-align:right;line-height:1.55;white-space:nowrap}
-.kit{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) 112px;gap:8px 28px;margin:clamp(48px,5vw,80px) 0 0;color:var(--ink-2);font-size:14px}
+.xp .nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.xp .mono{color:var(--ink-2);white-space:nowrap}
+.kit{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:8px 28px;margin:clamp(48px,5vw,80px) 0 0;color:var(--ink-2);font-size:14px}
 
 /* ---------- small screens ---------- */
 @media (max-width:900px){
@@ -239,7 +240,7 @@ main{margin-left:calc(var(--side) + env(safe-area-inset-left,0px));padding:0 env
   .filters button{flex:none}
   .wk-bar>.mono{display:none}
   .about{padding-top:96px}
-  .xp .r,.kit{grid-template-columns:1fr;gap:8px}.xp .mono{text-align:left}
+  .xp .r,.kit{grid-template-columns:1fr;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .side .who i{font-style:normal}
@@ -314,10 +315,10 @@ main{margin-left:calc(var(--side) + env(safe-area-inset-left,0px));padding:0 env
         <h2 data-pt="Sobre">About</h2>
         <p class="bio" data-pt="Trabalho com UI/UX design. Primeiro entendo o que a pessoa precisa encontrar, depois desenho sites e interfaces <em>fáceis de usar</em>.">I’m a UI/UX designer. I work out what people need to find first, then design websites and interfaces that are <em>easy to use</em>.</p>
         <div class="xp">
-          <div class="r"><span class="co">Growmodo</span><div><span class="rl" data-pt="Designer UI/UX Pleno">Mid-Level UI/UX Designer</span><span class="d" data-pt="Sites e interfaces para clientes internacionais, do sistema no Figma à entrega para desenvolvimento. Remoto.">Websites and interfaces for international clients, from Figma systems to dev handoff. Remote.</span></div><span class="mono" data-pt="2025 — Hoje">2025 — Now</span></div>
-          <div class="r"><span class="co">Löwna studio</span><div><span class="rl" data-pt="Fundação e design">Founder &amp; Designer</span><span class="d" data-pt="Marca, web design e front-end para negócios em crescimento.">Brand, web design and front-end for growing businesses.</span></div><span class="mono" data-pt="2026 — Hoje">2026 — Now</span></div>
-          <div class="r old"><span class="co">Pixel Breeders</span><div><span class="rl" data-pt="Estágio em UI/UX Design">UI/UX Design Intern</span><span class="d" data-pt="Interfaces para apps web e mobile, dos wireframes aos componentes reutilizáveis.">Interfaces for web and mobile apps, from wireframes to reusable components.</span></div><span class="mono">2024 — 2025</span></div>
-          <div class="r old"><span class="co">Editora Unicentro</span><div><span class="rl" data-pt="Estágio editorial">Publishing Intern</span><span class="d" data-pt="Diagramação de livros impressos, artes para capas e e-books interativos.">Layouts for printed books, cover graphics and interactive e-books.</span></div><span class="mono">2022</span></div>
+          <div class="r"><div class="nm"><span class="co">Growmodo</span><span class="mono" data-pt="2025 — Hoje">2025 — Now</span></div><div><span class="rl" data-pt="Designer UI/UX Pleno">Mid-Level UI/UX Designer</span><span class="d" data-pt="Sites e interfaces para clientes internacionais, do sistema no Figma à entrega para desenvolvimento. Remoto.">Websites and interfaces for international clients, from Figma systems to dev handoff. Remote.</span></div></div>
+          <div class="r"><div class="nm"><span class="co">Löwna studio</span><span class="mono" data-pt="2026 — Hoje">2026 — Now</span></div><div><span class="rl" data-pt="Fundação e design">Founder &amp; Designer</span><span class="d" data-pt="Marca, web design e front-end para negócios em crescimento.">Brand, web design and front-end for growing businesses.</span></div></div>
+          <div class="r old"><div class="nm"><span class="co">Pixel Breeders</span><span class="mono">2024 — 2025</span></div><div><span class="rl" data-pt="Estágio em UI/UX Design">UI/UX Design Intern</span><span class="d" data-pt="Interfaces para apps web e mobile, dos wireframes aos componentes reutilizáveis.">Interfaces for web and mobile apps, from wireframes to reusable components.</span></div></div>
+          <div class="r old"><div class="nm"><span class="co">Editora Unicentro</span><span class="mono">2022</span></div><div><span class="rl" data-pt="Estágio editorial">Publishing Intern</span><span class="d" data-pt="Diagramação de livros impressos, artes para capas e e-books interativos.">Layouts for printed books, cover graphics and interactive e-books.</span></div></div>
         </div>
         <div class="kit"><span data-pt="Figma, design systems, prototipagem, desenvolvimento web, identidade visual">Figma, design systems, prototyping, web development, brand identity</span><span data-pt="Português nativo, inglês fluente, espanhol iniciante">Native Portuguese, fluent English, beginner Spanish</span></div>
       </div>
